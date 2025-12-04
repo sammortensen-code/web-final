@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Number Guessing Game</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #0f172a;
+            color: #e5e7eb;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .game-box {
+            background-color: #111827;
+            padding: 24px 28px;
+            border-radius: 12px;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 0;
+            color: #f97316;
+        }
+
+        p {
+            font-size: 0.95rem;
+            color: #cbd5f5;
+        }
+
+        input[type="number"] {
+            padding: 8px;
+            width: 80px;
+            border-radius: 6px;
+            border: 1px solid #4b5563;
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: none;
+            background-color: #f97316;
+            color: #111827;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #fb923c;
+        }
+
+        .message {
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        .link-back {
+            margin-top: 16px;
+            font-size: 0.85rem;
+        }
+
+        .link-back a {
+            color: #38bdf8;
+            text-decoration: none;
+        }
+
+        .link-back a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-box">
+        <h1>Guess the Number</h1>
+        <p>I picked a random number between 1 and 20. Try to guess it!</p>
+
+        <input id="guess-input" type="number" min="1" max="20" placeholder="1-20">
+        <br>
+        <button id="guess-btn">Submit Guess</button>
+        <button id="reset-btn">Reset Game</button>
+
+        <div class="message" id="message"></div>
+
+        <div class="link-back">
+            <a href="scratch.html">Back to Scratch Page</a>
+        </div>
+    </div>
+
+    <script>
+        let secretNumber = Math.floor(Math.random() * 20) + 1;
+        const guessInput = document.getElementById("guess-input");
+        const guessBtn = document.getElementById("guess-btn");
+        const resetBtn = document.getElementById("reset-btn");
+        const message = document.getElementById("message");
+
+        guessBtn.addEventListener("click", () => {
+            const guess = Number(guessInput.value);
+
+            if (!guess) {
+                message.textContent = "Please enter a number.";
+                return;
+            }
+
+            if (guess < 1 || guess > 20) {
+                message.textContent = "Guess must be between 1 and 20.";
+                return;
+            }
+
+            if (guess === secretNumber) {
+                message.textContent = "Correct! You guessed the number 🎉";
+            } else if (guess < secretNumber) {
+                message.textContent = "Too low. Try a higher number.";
+            } else {
+                message.textContent = "Too high. Try a lower number.";
+            }
+        });
+
+        resetBtn.addEventListener("click", () => {
+            secretNumber = Math.floor(Math.random() * 20) + 1;
+            guessInput.value = "";
+            message.textContent = "New number chosen. Start guessing!";
+        });
+    </script>
+</body>
+</html>
